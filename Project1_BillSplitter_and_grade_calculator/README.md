@@ -10,7 +10,16 @@ By the end of this project, you will be able to:
 - Use `if`, `elif` and `else` to choose between actions.
 - Use `and` and `or` to check more than one condition.
 - Check user input before you use it.
-- Test your program with normal and wrong input, and fix the errors you find.
+- Test your programs with normal and wrong input, and fix the errors you find.
+
+This project has two small programs. Each program is in its own file.
+
+| Program | File |
+|---|---|
+| Bill splitter | `bill_splitter.py` |
+| Grade calculator | `grade_calculator.py` |
+
+The notebook `project_starter.ipynb` has the problem statement and the starter code for both programs. Write your code there, or in two new `.py` files. The two `.py` files above are the solutions. Look at them only after you have tried each step.
 
 This project uses ideas from earlier lessons:
 
@@ -27,17 +36,48 @@ New in this file: the format `:.2f` inside an f-string. It shows a number with e
 
 ## 2. Project brief and expected behavior
 
-You will write one program with two tools. The user picks a tool from a menu.
+### Program A: Bill splitter
 
-**Tool 1: Bill splitter.** The program asks for the bill amount, the tip percent and the number of people. It then shows the tip, the total and the amount each person pays.
-
-**Tool 2: Grade calculator.** The program asks for a student name and marks in three subjects (Maths, Science, English), each out of 100. It then shows the total, the percentage, a grade and a pass or fail result.
+The program asks for the bill amount, the tip percent and the number of people. It then shows the tip, the total and the amount each person pays.
 
 Rules:
 
-- A bill or a tip cannot be negative. The number of people must be at least 1.
+- The bill and the tip cannot be negative.
+- The number of people must be at least 1.
+- If a rule is broken, print an error message and do not calculate.
+
+**Sample run: valid input**
+
+```text
+--- Bill Splitter ---
+Bill amount: 1200
+Tip percent: 10
+Number of people: 4
+
+Tip: 120.00
+Total: 1320.00
+Each person pays: 330.00
+```
+
+**Sample run: wrong input**
+
+```text
+--- Bill Splitter ---
+Bill amount: 1200
+Tip percent: 10
+Number of people: 0
+Error: bill and tip cannot be negative, and people must be at least 1.
+```
+
+### Program B: Grade calculator
+
+The program asks for a student name and marks in three subjects (Maths, Science, English), each out of 100. It then shows the total, the percentage, a grade and a pass or fail result.
+
+Rules:
+
 - Each mark must be between 0 and 100.
-- If the user types anything other than 1 or 2 in the menu, show an error message.
+- If a mark is outside this range, print an error message and do not calculate.
+- The result is "Pass" when the percentage is 40 or more. Otherwise, the result is "Fail".
 
 Grade table:
 
@@ -49,34 +89,9 @@ Grade table:
 | 40 to 59.99 | D |
 | Below 40 | F |
 
-The result is "Pass" when the percentage is 40 or more. Otherwise, the result is "Fail".
-
-**Sample run 1: bill splitter**
+**Sample run: valid input**
 
 ```text
-=== Mini Project 1 ===
-1. Bill splitter
-2. Grade calculator
-Choose 1 or 2: 1
-
---- Bill Splitter ---
-Bill amount: 1200
-Tip percent: 10
-Number of people: 4
-
-Tip: 120.00
-Total: 1320.00
-Each person pays: 330.00
-```
-
-**Sample run 2: grade calculator**
-
-```text
-=== Mini Project 1 ===
-1. Bill splitter
-2. Grade calculator
-Choose 1 or 2: 2
-
 --- Grade Calculator ---
 Student name: Asha
 Marks in Maths (out of 100): 78
@@ -90,47 +105,29 @@ Grade: B
 Result: Pass
 ```
 
-**Sample run 3: wrong input**
+**Sample run: wrong input**
 
 ```text
-=== Mini Project 1 ===
-1. Bill splitter
-2. Grade calculator
-Choose 1 or 2: 1
-
---- Bill Splitter ---
-Bill amount: 1200
-Tip percent: 10
-Number of people: 0
-Error: bill and tip cannot be negative, and people must be at least 1.
+--- Grade Calculator ---
+Student name: Ravi
+Marks in Maths (out of 100): 30
+Marks in Science (out of 100): 135
+Marks in English (out of 100): 38
+Error: each mark must be between 0 and 100.
 ```
 
 ## 3. Step-by-step build
 
-Open `starter.py`. It has the menu structure and a `TODO` comment for each step. Replace the `TODO` lines with your code. Run the file after every step. Use the checkpoints to confirm that your step works.
+Build the two programs one after the other. Run your code after every step. Use the checkpoints to confirm that your step works.
 
-The file `solution.py` has the full answer. Look at it only after you have tried each step.
+### Part A: Bill splitter (`bill_splitter.py`)
 
-### Step 1: The menu
+#### Step 1: Read the inputs
 
-The starter file already has this part. Run it and type `1`. Then run it again and type `2`.
-
-```python
-print("=== Mini Project 1 ===")
-print("1. Bill splitter")
-print("2. Grade calculator")
-choice = input("Choose 1 or 2: ")
-```
-
-The value of `choice` is a string, even when the user types a digit. So the program compares it with the strings `"1"` and `"2"`, not with numbers.
-
-**Checkpoint 1.** When you type `1`, the program prints `--- Bill Splitter ---`. When you type `2`, it prints `--- Grade Calculator ---`. When you type `3`, it prints the error message.
-
-### Step 2: Bill splitter, read the inputs
-
-Inside the `if choice == "1":` block, replace the first three `TODO` lines with this code:
+Start the program with a title line. Then read the three values:
 
 ```python
+print("--- Bill Splitter ---")
 bill = float(input("Bill amount: "))
 tip_percent = float(input("Tip percent: "))
 people = int(input("Number of people: "))
@@ -138,7 +135,7 @@ people = int(input("Number of people: "))
 
 `input()` always returns a string. `float()` and `int()` change it to a number, so that you can do arithmetic with it. A bill can have decimals, so it uses `float`. The number of people is a whole number, so it uses `int`.
 
-**Checkpoint 2.** Add `print(bill, tip_percent, people)` below these lines. Run the program with the inputs `1`, `1200`, `10`, `4`. The output is:
+**Checkpoint 1.** Add `print(bill, tip_percent, people)` below these lines. Run the program with the inputs `1200`, `10`, `4`. The output is:
 
 ```text
 1200.0 10.0 4
@@ -146,7 +143,7 @@ people = int(input("Number of people: "))
 
 Remove the extra `print` line when the checkpoint passes.
 
-### Step 3: Bill splitter, check the inputs
+#### Step 2: Check the inputs
 
 Add an `if` statement that finds wrong values. Put the calculation in the `else` part. For now, use `print("inputs are valid")` in the `else` part.
 
@@ -161,9 +158,9 @@ else:
 
 This check also protects the next step. If `people` is 0, the division `total / people` fails with a `ZeroDivisionError`.
 
-**Checkpoint 3.** With `1200`, `10`, `4`, the program prints `inputs are valid`. With `1200`, `10`, `0`, it prints the error message.
+**Checkpoint 2.** With `1200`, `10`, `4`, the program prints `inputs are valid`. With `1200`, `10`, `0`, it prints the error message.
 
-### Step 4: Bill splitter, calculate and print
+#### Step 3: Calculate and print
 
 Replace `print("inputs are valid")` with the calculation:
 
@@ -178,9 +175,7 @@ print(f"Total: {total:.2f}")
 print(f"Each person pays: {share:.2f}")
 ```
 
-Also remove the line `pass` from the starter file in the bill splitter block.
-
-**Checkpoint 4.** With `1200`, `10`, `4`, the output is:
+**Checkpoint 3.** With `1200`, `10`, `4`, the output is:
 
 ```text
 Tip: 120.00
@@ -196,11 +191,14 @@ Total: 893.02
 Each person pays: 297.68
 ```
 
-### Step 5: Grade calculator, read the inputs
+### Part B: Grade calculator (`grade_calculator.py`)
 
-Inside the `elif choice == "2":` block, add:
+#### Step 4: Read the inputs
+
+Start the program with a title line. Then read the name and the three marks:
 
 ```python
+print("--- Grade Calculator ---")
 name = input("Student name: ")
 maths = float(input("Marks in Maths (out of 100): "))
 science = float(input("Marks in Science (out of 100): "))
@@ -209,7 +207,7 @@ english = float(input("Marks in English (out of 100): "))
 
 The name stays a string. The marks use `float`, because a mark can have decimals, such as 78.5.
 
-**Checkpoint 5.** Add `print(name, maths, science, english)`. With `Asha`, `78`, `85`, `92`, the output is:
+**Checkpoint 4.** Add `print(name, maths, science, english)`. With `Asha`, `78`, `85`, `92`, the output is:
 
 ```text
 Asha 78.0 85.0 92.0
@@ -217,7 +215,7 @@ Asha 78.0 85.0 92.0
 
 Remove the extra `print` line when the checkpoint passes.
 
-### Step 6: Grade calculator, check the marks
+#### Step 5: Check the marks
 
 Each mark must be from 0 to 100. Use `or` to find a wrong mark. Check all three marks in one condition:
 
@@ -228,9 +226,9 @@ else:
     print("marks are valid")
 ```
 
-**Checkpoint 6.** With `78`, `85`, `92`, the program prints `marks are valid`. With `78`, `135`, `92`, it prints the error message.
+**Checkpoint 5.** With `78`, `85`, `92`, the program prints `marks are valid`. With `78`, `135`, `92`, it prints the error message.
 
-### Step 7: Grade calculator, calculate, grade and print
+#### Step 6: Calculate, give a grade and print
 
 Replace `print("marks are valid")` with this code:
 
@@ -264,7 +262,7 @@ print(f"Result: {result}")
 
 Python checks the `if` and `elif` conditions from top to bottom. It runs the first block whose condition is true and skips the rest. This is why the order matters. Start with the highest grade.
 
-**Checkpoint 7.** With `Asha`, `78`, `85`, `92`, the output is:
+**Checkpoint 6.** With `Asha`, `78`, `85`, `92`, the output is:
 
 ```text
 Student: Asha
@@ -284,21 +282,27 @@ Grade: F
 Result: Fail
 ```
 
-### Step 8: Final tests
+### Step 7: Final tests
 
-Run your complete program with each row of this table. Compare the result with the expected result.
+Run each program with every row of its table. Compare the result with the expected result.
 
-| Menu | Inputs | Expected result |
-|---|---|---|
-| 1 | 1200, 10, 4 | Each person pays: 330.00 |
-| 1 | 0, 0, 1 | Each person pays: 0.00 |
-| 1 | -50, 10, 2 | Error message |
-| 1 | 500, 10, 0 | Error message |
-| 2 | Asha, 78, 85, 92 | Grade B, Pass |
-| 2 | Ravi, 30, 35, 38 | Grade F, Fail |
-| 2 | Meera, 90, 95, 100 | Grade A, Pass |
-| 2 | Ravi, 30, 135, 38 | Error message |
-| 3 | (none) | Menu error message |
+**Bill splitter**
+
+| Bill | Tip percent | People | Expected result |
+|---|---|---|---|
+| 1200 | 10 | 4 | Each person pays: 330.00 |
+| 0 | 0 | 1 | Each person pays: 0.00 |
+| -50 | 10 | 2 | Error message |
+| 500 | 10 | 0 | Error message |
+
+**Grade calculator**
+
+| Name | Maths | Science | English | Expected result |
+|---|---|---|---|---|
+| Asha | 78 | 85 | 92 | Grade B, Pass |
+| Ravi | 30 | 35 | 38 | Grade F, Fail |
+| Meera | 90 | 95 | 100 | Grade A, Pass |
+| Ravi | 30 | 135 | 38 | Error message |
 
 If a row fails, read the error message from the bottom. Then check the matching step above.
 
@@ -323,21 +327,23 @@ Meaning: `input()` returns strings. You cannot multiply one string by another st
 ### Mistake 2: Using `=` instead of `==` in a condition
 
 ```python
-if choice = "1":
-    print("Bill splitter")
+people = 0
+if people = 0:
+    print("Error")
 ```
 
 ```text
 SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
 ```
 
-Meaning: `=` stores a value in a variable. `==` compares two values. Fix: write `if choice == "1":`.
+Meaning: `=` stores a value in a variable. `==` compares two values. Fix: write `if people == 0:`.
 
 ### Mistake 3: Missing colon after the condition
 
 ```python
-if choice == "1"
-    print("Bill splitter")
+people = 0
+if people < 1
+    print("Error")
 ```
 
 ```text
@@ -372,7 +378,7 @@ print(total / people)
 ZeroDivisionError: division by zero
 ```
 
-Meaning: you cannot divide by 0. Fix: check that `people` is at least 1 before you divide. Step 3 of this project does this.
+Meaning: you cannot divide by 0. Fix: check that `people` is at least 1 before you divide. Step 2 of the bill splitter does this.
 
 ### Mistake 6: Wrong order of `elif` conditions
 
@@ -387,25 +393,25 @@ elif percentage >= 90:
     grade = "A"
 ```
 
-This code gives no error message. The wrong result is that every percentage from 40 up gives grade D, even 95. Meaning: Python stops at the first true condition. Fix: put the highest limit first, as in Step 7.
+This code gives no error message. The wrong result is that every percentage from 40 up gives grade D, even 95. Meaning: Python stops at the first true condition. Fix: put the highest limit first, as in Step 6.
 
 ## 5. Extension challenges
 
-Do these in a copy of `solution.py`. They are ordered from easy to hard. You may use only what you have learned so far.
+Do these in a copy of your program. They are ordered from easy to hard. You may use only what you have learned so far.
 
 1. **(easy)** In the bill splitter, also print the original bill before the tip. Use the line `Bill: 1200.00` as the format.
 2. **(easy)** In the grade calculator, print the percentage with no decimals. Use `:.0f` in place of `:.2f`.
-3. **(easy)** Add a fourth subject, Hindi. Change the total to "out of 400" and divide by 4.
+3. **(easy)** Add a fourth subject, Hindi, to the grade calculator. Change the total to "out of 400" and divide by 4.
 4. **(medium)** In the bill splitter, ask for a discount percent. Apply the discount to the bill first. Then add the tip to the discounted bill.
 5. **(medium)** In the grade calculator, print a message after the result: "Excellent work" for grade A, "Good work" for B or C, and "Keep practicing" for D or F.
 6. **(hard)** Change the pass rule. A student passes only when the percentage is 40 or more **and** each subject mark is 33 or more. Use `and` to join the conditions.
-7. **(hard)** Add a third menu option, "3. Tip helper". The user types a bill amount. The program shows the tip amount for 5%, 10% and 15%.
+7. **(hard)** Write a third program, `tip_helper.py`. The user types a bill amount. The program shows the tip amount for 5%, 10% and 15%.
 
 ## 6. Recap and preview
 
 **Recap**
 
-- You built one program from variables, input, type conversion, f-strings and `if`, `elif`, `else`.
+- You built two programs from variables, input, type conversion, f-strings and `if`, `elif`, `else`.
 - You used `and` and `or` to check more than one condition.
 - You checked user input before you used it, to avoid wrong results and a `ZeroDivisionError`.
 - You tested with normal and wrong input, and you read error messages from the bottom.
