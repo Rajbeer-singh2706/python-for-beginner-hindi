@@ -18,3 +18,6 @@ print("--- Grade Calculator ---")
 # TODO: grade with if / elif / else (A: 90+, B: 75+, C: 60+, D: 40+, F: below 40)
 # TODO: result is "Pass" if percentage is 40 or more, otherwise "Fail"
 # TODO: print name, total, percentage, grade and result
+
+
+## uv run python grade_calculator.py

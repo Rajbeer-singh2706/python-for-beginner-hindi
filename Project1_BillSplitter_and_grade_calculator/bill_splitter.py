@@ -20,4 +20,4 @@ print("--- Bill Splitter ---")
 # TODO: print the tip, the total and the share, each with 2 decimal places
 
 
-## uv run python 2_bill_splitter_starter.py
+## uv run python bill_splitter.py
