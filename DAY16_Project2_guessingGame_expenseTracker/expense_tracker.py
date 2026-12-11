@@ -6,3 +6,6 @@ expenses = []  # each item is a tuple: (category, amount)
 # Step 3: choice "2": print every expense
 # Step 4: choice "3": add up totals in a dictionary and print them
 # Step 5: choice "4": break
+
+
+# uv run expense_tracker.py
