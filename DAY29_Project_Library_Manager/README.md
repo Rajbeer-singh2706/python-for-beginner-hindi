@@ -2,11 +2,13 @@
 
 ## 1. Learning objectives
 - Build a menu program from classes.
+- Choose a function from a dictionary instead of a long `if`.
 - Use a child class for e-books.
 - Save books to a JSON file and load them again.
 - Handle a missing file and wrong input.
+- Use `lambda`, `map` and `filter` on a list of objects.
 
-Earlier lessons used: loops (Days 13 to 15), functions (Day 17), files, JSON and error handling (Days 19 to 21), OOP (Days 24 to 27).
+Earlier lessons used: lambda, map and filter (Day 24), loops (Days 13 to 15), functions (Day 17), files, JSON and error handling (Days 19 to 21), OOP (Days 24 to 27).
 
 ## 2. Project brief
 The program keeps a list of books. The user can add a book, list all books, borrow a book, return a book and quit. Books stay saved in `library.json` after the program closes. Searching by title ignores capital letters. Two books cannot have the same title.
@@ -68,10 +70,10 @@ Start from `starter.py`. Run the file after each step.
 |---|---|---|
 | 1 | `__str__`, `to_dict` | `print(Book("Godan", "Premchand"))` shows `Godan by Premchand (Book, available)` |
 | 2 | `class EBook(Book)` with `kind` | Printing an `EBook` shows `EBook` in the brackets |
-| 3 | `add`, `find`, `show` | `find("godan")` returns the book. An unknown title returns `None` |
+| 3 | `add`, `find` (`filter` and `lambda`), `show` (`map`) | `find("godan")` returns the book. An unknown title returns `None` |
 | 4 | `set_available` | Borrowing twice gives `Borrowed`, then `Already borrowed` |
-| 5 | `save`, `load` | `library.json` appears. A missing file causes no error |
-| 6 | The menu in `main` | Your run matches the sample run |
+| 5 | `save`, `load` (both use `map`) | `library.json` appears. A missing file causes no error |
+| 6 | `add_book`, `change_status` and a dictionary menu in `main` | Your run matches the sample run |
 
 ## 4. Common mistakes
 
@@ -173,8 +175,39 @@ AttributeError: 'NoneType' object has no attribute 'title'
 
 Meaning: `find()` returned `None`. Check for `None` before you use the book.
 
+### Mistake 5: Saving a map object
+
+```python
+import json
+
+print(json.dumps(map(str, [1, 2])))
+```
+
+Error message:
+
+```text
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    print(json.dumps(map(str, [1, 2])))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type map is not JSON serializable
+```
+
+Meaning: `map` does not return a list. Use `list(map(...))` before you save.
+
 ## 5. Extension challenges
-1. (easy) Show the number of available books.
+1. (easy) Use `filter` to show the number of available books.
 2. Add a menu option to search by author.
 3. Add a menu option to remove a book.
 4. Store the name of the person who borrowed each book.
@@ -186,6 +219,7 @@ Meaning: `find()` returned `None`. Check for `None` before you use the book.
 - A child class reuses the parent class.
 - `to_dict()` turns an object into data that JSON can store.
 - `load()` turns the data back into objects.
+- A dictionary can connect each menu choice to a function.
 
 **Preview of Day 30**
 

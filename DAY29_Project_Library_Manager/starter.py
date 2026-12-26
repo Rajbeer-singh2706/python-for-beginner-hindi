@@ -22,13 +22,14 @@ class Library:
     def __init__(self):
         self.books = []
 
-    # Step 3: add(book), find(title), show()
+    # Step 3: add(book), find(title) with filter and lambda, show() with map
     # Step 4: set_available(title, available)
-    # Step 5: save() and load()
+    # Step 5: save() and load() with map
 
 
 def main():
-    # Step 6: load the library and show the menu in a while loop
+    # Step 6: load the library, then run the menu in a while loop.
+    # Write add_book() and change_status(), and keep them in a dictionary.
     print("Library manager")
 
 

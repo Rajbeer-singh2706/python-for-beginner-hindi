@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "Book",
+    "title": "Python",
+    "author": "raj",
+    "available": false
+  },
+  {
+    "kind": "Book",
+    "title": "SQL",
+    "author": "raj",
+    "available": true
+  },
+  {
+    "kind": "Book",
+    "title": "NewSQL",
+    "author": "raj",
+    "available": true
+  }
+]
